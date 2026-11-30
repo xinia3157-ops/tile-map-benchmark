@@ -1,0 +1,16 @@
+Preliminary data from two early runs with a simpler timing procedure (10 timed runs of a single update per case, no batching, no global warm-up). These runs were too noisy for small maps, so the final procedure in TileMapBenchmark.java was introduced.
+
+Note on file names: results_run1.csv and summary_run1.txt in this folder come from the SECOND preliminary run. The file names are historical (the output names in the program were changed before that run). The raw files of the FIRST preliminary run were overwritten, so only its console table is kept below.
+
+First preliminary run (copied from the IntelliJ console)
+Java 21.0.13.0.2, Windows 11, 12 logical processors, max heap 4008 MB
+
+size | tiles | row median ms | col median ms | ratio | row range ms | col range ms
+64 x 64 | 4,096 | 0.032 | 0.032 | 0.99 | 0.031-0.034 | 0.031-0.035
+128 x 128 | 16,384 | 0.059 | 0.061 | 1.03 | 0.059-0.096 | 0.059-0.078
+256 x 256 | 65,536 | 0.138 | 0.150 | 1.08 | 0.122-0.219 | 0.118-0.234
+512 x 512 | 262,144 | 0.152 | 0.779 | 5.12 | 0.142-0.238 | 0.455-1.553
+1024 x 1024 | 1,048,576 | 0.942 | 2.830 | 3.01 | 0.343-1.490 | 1.983-4.444
+2048 x 2048 | 4,194,304 | 3.255 | 28.435 | 8.74 | 2.884-4.471 | 24.379-137.229
+4096 x 4096 | 16,777,216 | 9.056 | 137.656 | 15.20 | 7.590-12.528 | 127.606-152.599
+8192 x 8192 | 67,108,864 | 30.549 | 732.766 | 23.99 | 27.202-32.084 | 703.223-806.863
